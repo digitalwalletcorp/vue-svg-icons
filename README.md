@@ -13,7 +13,6 @@ Built entirely from basic SVG primitives with no `<text>` elements, every icon r
 #### ✨ Features
 
 * **Tree-shaking**: Only import what you use. Importing a single icon won't bundle the rest of the library.
-* **Fully typed**: Type definitions are included, allowing your editor to auto-complete props and default values automatically.
 * **SSR-safe**: Fully compatible with server-side rendering. Animations safely trigger after mounting.
 * **Scales with text**: Defaults to `1.2em` in size, naturally matching surrounding inline text without extra CSS.
 * **Collision-free IDs**: Components utilizing gradients or clipping paths use isolated element IDs, preventing display bugs when rendering multiple identical icons on the same page.
@@ -166,7 +165,7 @@ In these scenarios, rely on `vertical-align` and standard inline rendering inste
 
 All icons accept the `size` and `title` props. See the Props table below for icon-specific properties.
 
-*Note: Default values vary per icon. Your editor will auto-complete accepted values through the included type definitions.*
+*Note: Default values vary per icon.*
 
 | Prop | Type | Description |
 | ---- | ---- | ----------- |
@@ -208,7 +207,7 @@ All icons accept the `size` and `title` props. See the Props table below for ico
 | `SvgClock` | 🕓 `CLOCK FACE FOUR OCLOCK` | `hour`, `minute`, `duration`, `size` |
 | `SvgClockwiseOpenCircleArrows` | 🔁 `CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS` | `orientation`, `size`, `bgColor`, `borderColor`, `arrowColor`, `cornerRadius` |
 | `SvgClosedLockWithKey` | 🔐 `CLOSED LOCK WITH KEY` | `size` |
-| `SvgCreditCard` | 💳 `CREDIT CARD` (front side with an IC chip) | `size` |
+| `SvgCreditCard` | 💳 `CREDIT CARD` | `size` |
 | `SvgCrossMark` | ❌ `CROSS MARK` | `size` |
 | `SvgDiamond` | 🔷 `LARGE BLUE DIAMOND` | `variant`, `size`, `color` |
 | `SvgEMail` | 📧 `E-MAIL SYMBOL` | `size` |

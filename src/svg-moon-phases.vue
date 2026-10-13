@@ -152,7 +152,11 @@ const litPath = computed((): string => {
   const outer = waxing.value
     ? `M 32 4 A ${R} ${R} 0 0 1 32 60`  // 右縁(上→下)
     : `M 32 4 A ${R} ${R} 0 0 0 32 60`; // 左縁(上→下)
-  const sweep = waxing.value ? (c > 0 ? 0 : 1) : (c > 0 ? 1 : 0);
+  const sweep = waxing.value
+    ? c > 0
+      ? 0 : 1
+    : c > 0
+      ? 1 : 0;
   return `${outer} A ${rx.toFixed(2)} ${R} 0 0 ${sweep} 32 4 Z`;
 });
 </script>
