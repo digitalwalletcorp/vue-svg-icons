@@ -68,8 +68,8 @@ const rimGradId = `crossmark-rim-${uid}`;
 
 const CX = 32;
 const CY = 32;
-const ARM = 24;     // 中心から腕の先端までの距離(45度方向)
-const HALF_W = 4.7; // 腕の太さの半分
+const ARM = 31.5;   // 中心から腕の先端までの距離(45度方向)
+const HALF_W = 6;   // 腕の太さの半分
 
 /**
  * Xの輪郭12頂点を生成する。

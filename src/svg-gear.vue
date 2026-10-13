@@ -33,9 +33,6 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
       </linearGradient>
     </defs>
 
-    <!-- 接地影 -->
-    <ellipse cx="33" cy="59" rx="24" ry="3" fill="#000000" opacity="0.12" />
-
     <!-- 歯車本体(歯付き輪郭) -->
     <path
       :d="gearOutline"
@@ -46,22 +43,22 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
     />
 
     <!-- 面盤: 歯底より内側の一段高い円盤 -->
-    <circle :cx="CX" :cy="CY" r="17.5" :fill="`url(#${gearFaceId})`" stroke="#7d838c" stroke-width="1" />
+    <circle :cx="CX" :cy="CY" r="18.5" :fill="`url(#${gearFaceId})`" stroke="#7d838c" stroke-width="1" />
     <!-- 面盤の上縁ハイライト(段差の稜線) -->
-    <path d="M 15.5 29 A 17.5 17.5 0 0 1 47 26" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.5" stroke-linecap="round" />
+    <path d="M14.6 28.8 A18.5 18.5 0 0 1 47.8 25.7" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.5" stroke-linecap="round" />
 
     <!-- 軽量化穴: 面盤に開いた小穴で機械らしさを出す -->
     <g fill="#82878f">
-      <circle v-for="(p, i) in spokeHoles" :key="i" :cx="p.x" :cy="p.y" r="2.6" />
+      <circle v-for="(p, i) in spokeHoles" :key="i" :cx="p.x" :cy="p.y" r="2.7" />
     </g>
 
     <!-- ハブ(中央の凹んだ台座) -->
-    <circle :cx="CX" :cy="CY" r="10" :fill="`url(#${gearHub})`" stroke="#6f757e" stroke-width="1" />
+    <circle :cx="CX" :cy="CY" r="10.6" :fill="`url(#${gearHub})`" stroke="#6f757e" stroke-width="1" />
 
     <!-- 軸穴 -->
-    <circle :cx="CX" :cy="CY" r="5.5" fill="#565c66" />
+    <circle :cx="CX" :cy="CY" r="5.8" fill="#565c66" />
     <!-- 軸穴の下縁ハイライト(穴の内側に光が回り込む) -->
-    <path d="M 27.5 34.5 A 5.5 5.5 0 0 0 36.5 34" fill="none" stroke="#c6cbd2" stroke-width="1.2" opacity="0.7" />
+    <path d="M27.2 34.6 A5.8 5.8 0 0 0 36.8 34.1" fill="none" stroke="#c6cbd2" stroke-width="1.2" opacity="0.7" />
   </svg>
 </template>
 
@@ -87,8 +84,8 @@ const gearHub = `gear-hub-${uid}`;
 const CX = 32;
 const CY = 32;
 const TEETH = 10;         // 歯数
-const TIP_R = 27;         // 歯先円の半径
-const ROOT_R = 21;        // 歯底円の半径
+const TIP_R = 28.5;       // 歯先円の半径
+const ROOT_R = 22;        // 歯底円の半径
 const TIP_HALF = (7 * Math.PI) / 180;    // 歯先の角度半幅
 const ROOT_HALF = (10.5 * Math.PI) / 180; // 歯底側の角度半幅(>TIP_HALFで台形の歯になる)
 
@@ -124,6 +121,6 @@ const gearOutline = buildGearOutline();
 /** 面盤上の軽量化穴の位置(5個を等間隔、歯とは半ピッチずらす) */
 const spokeHoles = Array.from({ length: 5 }, (_, i) => {
   const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-  return pt(14, a);
+  return pt(14.8, a);
 });
 </script>
