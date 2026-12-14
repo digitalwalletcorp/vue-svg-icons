@@ -24,10 +24,10 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
     </defs>
     <!-- 3つの円と底の角丸長方形を重ねて雲の形にする -->
     <g :fill="props.color" :mask="props.arrowColor == null ? `url(#${maskId})` : undefined">
-      <circle cx="16" cy="38" r="12" />
-      <circle cx="32" cy="27" r="16" />
-      <circle cx="48" cy="36" r="12" />
-      <rect x="3" y="36" width="58" height="18" rx="9" />
+      <circle cx="13" cy="42" r="13" />
+      <circle cx="32" cy="27" r="18" />
+      <circle cx="51" cy="38" r="13" />
+      <rect x="0" y="38" width="64" height="18" rx="9" />
     </g>
     <path v-if="props.arrowColor != null" :d="ARROW" :fill="props.arrowColor" />
   </svg>
@@ -53,5 +53,5 @@ const uid = (useId() ?? 'cd').replace(/[^a-zA-Z0-9_-]/g, '') || 'cd';
 const maskId = `cloud-download-mask-${uid}`;
 
 /** 下向き矢印(軸+矢じり)。フォルダ版と同じ形で、横棒がない分だけ下げている */
-const ARROW = 'M28 26 H36 V38 H45 L32 50 L19 38 H28 Z';
+const ARROW = 'M27 27 H37 V40 H48 L32 52 L16 40 H27 Z';
 </script>

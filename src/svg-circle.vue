@@ -100,7 +100,7 @@ const CY = 32;
 
 /** 円(縁と面の二重)と光沢の楕円をvariantに応じた半径から生成する */
 const circle = computed(() => {
-  const r = props.variant === 'large' ? 27 : props.variant === 'medium' ? 22 : 17;
+  const r = props.variant === 'large' ? 28 : props.variant === 'medium' ? 22 : 17;
   const rimW = Math.max(1.6, r * 0.09); // 縁の太さ(smallでも潰れない下限を確保)
   const ri = r - rimW;
   return {

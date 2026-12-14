@@ -47,36 +47,36 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
     </defs>
 
     <!-- 接地影 -->
-    <ellipse cx="78" cy="144" rx="60" ry="4" fill="#000000" opacity="0.13" />
+    <ellipse cx="78" cy="146" rx="62" ry="4" fill="#000000" opacity="0.13" />
 
     <!-- ツル(胴の裏から出るU字)。胴の中心x=62に揃える -->
-    <path d="M32 74 V52 a30 30 0 0 1 60 0 V74" fill="none" stroke="#6f767f" stroke-width="15" />
-    <path d="M32 74 V52 a30 30 0 0 1 60 0 V74" fill="none" :stroke="`url(#${shackleId})`" stroke-width="11" />
+    <path d="M30.5 74 V51 a31 31 0 0 1 62 0 V74" fill="none" stroke="#6f767f" stroke-width="15" />
+    <path d="M30.5 74 V51 a31 31 0 0 1 62 0 V74" fill="none" :stroke="`url(#${shackleId})`" stroke-width="11" />
     <!-- 胴の影・胴・胴の上下の明暗。辺をわずかに膨らませて樽型にする -->
     <path :d="BODY" fill="#000000" opacity="0.14" transform="translate(3 3)" />
     <path :d="BODY" :fill="`url(#${bodyId})`" stroke="#8f7a2e" stroke-width="1.5" />
     <path :d="BODY" :fill="`url(#${bodyShadeId})`" />
     <!-- 横溝(胴の膨らみに沿って曲げる) -->
     <g fill="none" stroke="#9c843a" stroke-width="2" opacity="0.6">
-      <path d="M22 83 Q62 78 102 83" />
-      <path d="M22 130 Q62 135 102 130" />
+      <path d="M20.5 83 Q61.5 78 102.5 83" />
+      <path d="M20.5 131.5 Q61.5 136.5 102.5 131.5" />
     </g>
     <g fill="none" stroke="#fff7d6" stroke-width="1.5" opacity="0.6">
-      <path d="M22 85 Q62 80 102 85" />
-      <path d="M22 132 Q62 137 102 132" />
+      <path d="M20.5 85 Q61.5 80 102.5 85" />
+      <path d="M20.5 133.5 Q61.5 138.5 102.5 133.5" />
     </g>
     <!-- 鍵穴 -->
-    <circle cx="62" cy="101" r="7" fill="#3b3320" />
-    <path d="M58.5 104 H65.5 L68 118 H56 Z" fill="#3b3320" />
+    <circle cx="61.5" cy="101.5" r="7" fill="#3b3320" />
+    <path d="M58 104.5 H65 L67.5 119 H55.5 Z" fill="#3b3320" />
 
     <!-- 鍵の影 -->
     <g transform="translate(3 3)" opacity="0.18">
       <path :d="KEY_HEAD" fill-rule="evenodd" fill="#000000" />
-      <path d="M113 67 H131 V133 H113 Z" fill="#000000" />
+      <path d="M114 66.5 H132.5 V134.5 H114 Z" fill="#000000" />
     </g>
     <!-- 鍵: 軸と歯 -->
     <path
-      d="M113 67 H131 V131 Q122 139 113 131 V123 H102 V114 H113 V106 H105 V97 H113 Z"
+      d="M114 66.5 H132.5 V132.5 Q123.5 141 114 132.5 V124.5 H102.5 V115 H114 V107 H106 V97.5 H114 Z"
       :fill="`url(#${keyId})`"
       stroke="#b07a10"
       stroke-width="1.5"
@@ -85,12 +85,12 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
     <!-- 鍵: 頭(穴はevenoddで抜く) -->
     <path :d="KEY_HEAD" fill-rule="evenodd" :fill="`url(#${keyId})`" stroke="#b07a10" stroke-width="1.5" />
     <!-- 鍵の光沢: 頭の反射と軸の左縁のハイライト -->
-    <path d="M104 41 a20 20 0 0 1 26 -12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75" />
-    <path d="M133 63 a18 18 0 0 0 9 -10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.45" />
-    <line x1="115.5" y1="77" x2="115.5" y2="95" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M105 40 a20.5 20.5 0 0 1 27 -12.5" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+    <path d="M134.5 62.5 a18.5 18.5 0 0 0 9.5 -10.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+    <line x1="116.5" y1="77" x2="116.5" y2="95.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
     <!-- 軸の溝(濃い線と明るい線の組) -->
-    <line x1="123" y1="77" x2="123" y2="127" stroke="#b07a10" stroke-width="2" stroke-linecap="round" />
-    <line x1="125" y1="77" x2="125" y2="127" stroke="#fff0b8" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
+    <line x1="124.5" y1="77" x2="124.5" y2="128.5" stroke="#b07a10" stroke-width="2" stroke-linecap="round" />
+    <line x1="126.5" y1="77" x2="126.5" y2="128.5" stroke="#fff0b8" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
   </svg>
 </template>
 
@@ -115,7 +115,7 @@ const shackleId = `closed-lock-with-key-shackle-${uid}`;
 const keyId = `closed-lock-with-key-key-${uid}`;
 
 /** 胴の輪郭(上下左右の辺をわずかに膨らませた樽型) */
-const BODY = 'M22 72 Q62 66 102 72 Q112 74 112 86 Q114 106 112 126 Q112 139 100 141 Q62 148 24 141 Q12 139 12 126 Q10 106 12 86 Q12 74 22 72 Z';
+const BODY = 'M20.5 72 Q61.5 65.5 102.5 72 Q113 74 113 86 Q115 107 113 127.5 Q113 141 100.5 143 Q61.5 150 22.5 143 Q10 141 10 127.5 Q8 107 10 86 Q10 74 20.5 72 Z';
 /** 鍵の頭(外周の円と穴の円) */
-const KEY_HEAD = 'M122 25 a24 24 0 1 1 0 48 a24 24 0 1 1 0 -48 Z M122 40 a9 9 0 1 0 0 18 a9 9 0 1 0 0 -18 Z';
+const KEY_HEAD = 'M123.5 24 a24.5 24.5 0 1 1 0 49 a24.5 24.5 0 1 1 0 -49 Z M123.5 39 a9.5 9.5 0 1 0 0 19 a9.5 9.5 0 1 0 0 -19 Z';
 </script>

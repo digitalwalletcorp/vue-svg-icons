@@ -1,5 +1,5 @@
-import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
@@ -21,15 +21,45 @@ for (const fileName of readdirSync(SRC).filter((name) => name.endsWith('.vue')).
 }
 
 /**
- * CJS向けの型定義(.d.cts)を.d.tsから起こす。
- * `type: "module"`のパッケージでは.d.tsがESM扱いになり、CJSのTypeScript利用者(moduleResolution: node16)が
- * requireできない型として弾かれる(TS1479)。.d.cts側では相対importも.cjsへ向ける
+ * 型定義が vue-tsc の内部の型(__VLS_Xxx)を未定義のまま参照していないことを確かめる。
+ * 参照が残った型定義は、利用側の vue-tsc のバージョンによって型を解決できなくなる
+ */
+const assertSelfContainedDeclarations = () => {
+  for (const fileName of readdirSync('lib', { recursive: true }).filter((name) => String(name).endsWith('.d.ts'))) {
+    const filePath = join('lib', String(fileName));
+    const source = readFileSync(filePath, 'utf8');
+    const unresolved = new Set<string>();
+    for (const [, name] of source.matchAll(/\b(__VLS_\w+)</g)) {
+      if (!new RegExp(`\\btype ${name}\\b`).test(source)) {
+        unresolved.add(name);
+      }
+    }
+    if (0 < unresolved.size) {
+      throw new Error(`${filePath}: unresolved vue-tsc helper types (${[...unresolved].join(', ')}). Run vue-tsc before vite build.`);
+    }
+  }
+};
+
+/**
+ * .d.cts から参照する相対パスにする。
+ * ディレクトリへの参照は、その中の index を指すようにする。同名のファイルがあれば、TypeScript と同じくファイルを優先する
+ */
+const toCjsSpecifier = (filePath: string, specifier: string): string => {
+  const target = join(dirname(filePath), specifier);
+  if (!existsSync(`${target}.d.ts`) && existsSync(join(target, 'index.d.ts'))) {
+    return `${specifier}/index.cjs`;
+  }
+  return `${specifier}.cjs`;
+};
+
+/**
+ * ESM/CJS両対応にする設定
  */
 const writeCjsDeclarations = () => {
   for (const fileName of readdirSync('lib', { recursive: true }).filter((name) => String(name).endsWith('.d.ts'))) {
     const filePath = join('lib', String(fileName));
     const source = readFileSync(filePath, 'utf8');
-    const output = source.replace(/(['"])(\.\.?\/[^'"]+)\1/g, '$1$2.cjs$1');
+    const output = source.replace(/(['"])(\.\.?\/[^'"]+)\1/g, (_, quote: string, specifier: string) => `${quote}${toCjsSpecifier(filePath, specifier)}${quote}`);
     writeFileSync(filePath.replace(/\.d\.ts$/, '.d.cts'), output);
   }
 };
@@ -72,7 +102,10 @@ export default defineConfig({
         filePath: filePath.replace(/\.vue\.d\.ts$/, '.d.ts'),
         content: content.replace(/(from\s+['"][^'"]+)\.vue(['"])/g, '$1$2')
       }),
-      afterBuild: writeCjsDeclarations
+      afterBuild: () => {
+        assertSelfContainedDeclarations();
+        writeCjsDeclarations();
+      }
     }),
     copyStaticFiles
   ],

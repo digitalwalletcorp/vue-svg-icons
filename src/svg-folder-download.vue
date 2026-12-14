@@ -25,7 +25,7 @@ id参照があるため、複数インスタンスでの衝突を避けてuseId(
     </defs>
     <!-- 左上の台形のタブと角丸の本体を1つの塗りにする -->
     <path
-      d="M13 17 L18 10 H35 L40 17 H53 Q58 17 58 22 V49 Q58 54 53 54 H11 Q6 54 6 49 V22 Q6 17 11 17 Z"
+      d="M8 14 L14 6 H36 L42 14 H58 Q64 14 64 20 V52 Q64 58 58 58 H6 Q0 58 0 52 V20 Q0 14 6 14 Z"
       :fill="props.color"
       :mask="props.arrowColor == null ? `url(#${maskId})` : undefined"
     />
@@ -56,7 +56,7 @@ const uid = (useId() ?? 'fd').replace(/[^a-zA-Z0-9_-]/g, '') || 'fd';
 const maskId = `folder-download-mask-${uid}`;
 
 /** 下向き矢印(軸+矢じり) */
-const ARROW = 'M28 20 H36 V32 H45 L32 44 L19 32 H28 Z';
+const ARROW = 'M27 18 H37 V33 H48 L32 48 L16 33 H27 Z';
 /** 矢印の下の横棒 */
-const BAR = { x: 19, y: 47, width: 26, height: 4.67, rx: 1 };
+const BAR = { x: 16, y: 50, width: 32, height: 5, rx: 1 };
 </script>
