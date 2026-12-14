@@ -50,7 +50,7 @@
     }
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
     "yarn:dedupe": "npx yarn-deduplicate --strategy highest yarn.lock",
     "install:dev": "rm -rf lib dest && find node_modules -mindepth 1 -delete && yarn install",
     "tsc": "vue-tsc --noEmit -p tsconfig.json",
